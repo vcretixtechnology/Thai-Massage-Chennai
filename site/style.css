@@ -488,3 +488,6 @@ body.admin{background:#f6f6f0}
 @media(max-width:880px){#admin .exit-owner{position:absolute;top:17px;right:4vw}.rail .visit-site{display:none}.admin-top a{display:block}.admin-top{position:static;padding-top:14px}.admin-top .local{display:block}}
 
 .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.whatsapp{position:fixed;right:18px;bottom:18px;z-index:5;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff;box-shadow:0 6px 20px #0004}
+.whatsapp:focus-visible{outline:3px solid #ae7f39;outline-offset:3px}
+body.index .whatsapp{bottom:118px}

@@ -1,9 +1,10 @@
 import {dateMarkup,installCalendar} from './calendar.js'
 import {supabase} from './supabase.js'
+import {siWhatsapp} from 'simple-icons'
 const $=s=>document.querySelector(s)
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 const db={
- phone:'7845760207',email:'FURYLIFESTYLE13@GMAIL.COM',requests:[],
+ phone:'7200968648',email:'FURYLIFESTYLE13@GMAIL.COM',requests:[],
  services:[
  ['Thai Massage',60,800,'thai','Rhythmic pressure and gentle assisted stretches ease stiffness. Wear loose, comfortable clothing for this oil-free session.'],
  ['Deep Tissue Massage',60,800,'foot','Slow, firm strokes target deeper muscle layers, focusing on knots and tension in your back, neck and shoulders.'],
@@ -14,6 +15,9 @@ const db={
 const money=s=>'₹'+Number(s.price).toLocaleString('en-IN')+' · '+s.minutes+' min'
 const contact=(msg='')=>`<a href="tel:+91${db.phone}">+91 ${db.phone}</a>　<a style="overflow-wrap:anywhere" href="mailto:${esc(db.email)}?subject=Massage%20enquiry&body=${encodeURIComponent(msg)}">${esc(db.email)}</a>`
 const cards=$('#cards'),admin=$('#admin')
+const whatsapp=(msg='Hi, I would like to book a massage.')=>`https://wa.me/91${db.phone}?text=${encodeURIComponent(msg)}`
+const whatsappIcon=`<svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="${siWhatsapp.path}"/></svg>`
+if(!admin)document.body.insertAdjacentHTML('beforeend',`<a class="whatsapp" href="${esc(whatsapp())}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">${whatsappIcon}</a>`)
 const library={hero:'Default massage photo',thai:'Stretch',foot:'Back',fem:'Oil',head:'Head',swed:'Shoulder',deep:'Hip',male:'Upper back',reflex:'Foot massage',relax:'Relaxation',shoulders:'Back and shoulders'}
 const photo=s=>s?.upload||'./'+(Object.hasOwn(library,s?.image)?s.image:'hero')+'.jpg'
 db.milestones=[
@@ -246,7 +250,7 @@ function booking(i){
  return
  }
  const msg=`Please confirm my home visit for ${r.service} on ${r.date} at ${r.time} IST in ${r.area}, Chennai. Therapist: ${r.preference}. ${r.customer}, ${r.mobile}`
- $('#content').innerHTML=`<small>Request sent</small><h2 tabindex="-1">Request received</h2><p>${esc(msg)}</p><p>Your appointment is unconfirmed until we contact you. You can also email or call us.</p><a class="pill" href="mailto:${esc(db.email)}?subject=Home%20visit%20request&body=${encodeURIComponent(msg)}">Email us <i>↗</i></a><p>${contact(msg)}</p>`
+ $('#content').innerHTML=`<small>Request sent</small><h2 tabindex="-1">Request received</h2><p>${esc(msg)}</p><p>Your appointment is unconfirmed until we contact you. You can also email or call us.</p><a class="pill" href="mailto:${esc(db.email)}?subject=Home%20visit%20request&body=${encodeURIComponent(msg)}">Email us <i>↗</i></a> <a class="pill" href="${esc(whatsapp(msg))}" target="_blank" rel="noopener">WhatsApp us <i>↗</i></a><p>${contact(msg)}</p>`
  $("#content h2").focus()
  }
 }
