@@ -67,7 +67,7 @@ if($('#detail')){
  else{
  document.title=s.title+' | Thai Massage Chennai'
  const [pressure,style,tip]=notes[s.id]||['To preference','Home visit','Discuss your preferences when confirming your time.']
- $('#detail').innerHTML=`<a class="more" href="./treatments.html">← All treatments</a><div class="duo"><img src="${esc(photo(s))}" alt=""><div><small>${money(s)}</small><h1>${esc(s.title)}</h1><p>${esc(s.description)}</p><dl><dt>Pressure</dt><dd>${pressure}</dd><dt>Technique</dt><dd>${style}</dd></dl><p>${tip}</p><a class="pill" href="${url('booking',s)}">Book this treatment <i>↗</i></a></div></div>`
+ $('#detail').innerHTML=`<a class="more" href="./treatments.html">← All treatments</a><div class="duo"><img src="${esc(photo(s))}" alt=""><div><small>Home visit · Chennai</small><h1>${esc(s.title)}</h1><div class="price"><strong>₹${Number(s.price).toLocaleString('en-IN')}</strong><span>per session · ${esc(s.minutes)} minutes</span></div><p>${esc(s.description)}</p><dl><dt>Pressure</dt><dd>${pressure}</dd><dt>Technique</dt><dd>${style}</dd></dl><p>${tip}</p><a class="pill" href="${url('booking',s)}">Book this treatment <i>↗</i></a></div></div><div class="rates"><h2>Treatment <em>prices</em></h2><table><thead><tr><th scope="col">Treatment</th><th scope="col">Duration</th><th scope="col">Price</th></tr></thead><tbody>${db.services.map(t=>`<tr${t===s?' aria-current="true"':''}><th scope="row"><a href="${url('treatment',t)}">${esc(t.title)}</a></th><td>${esc(t.minutes)} min</td><td>₹${Number(t.price).toLocaleString('en-IN')}</td></tr>`).join('')}</tbody></table></div>`
  }
 }
 const motion=matchMedia('(prefers-reduced-motion: reduce)')
@@ -267,7 +267,7 @@ const scrollMotion=()=>!motion.matches||params.get('motion')==='preview'
 const revealItems=[...document.querySelectorAll([
  'aside a','section>small','section>h1','section>h2','section>p','#services>.split',
  'article','#about>img','#about>div>*','.steps>div','.duo>img','.duo>div>*',
- '.certificate>img','section>.more','.preview>div','#assistance','footer>small',
+ '.certificate>img','.rates','section>.more','.preview>div','#assistance','footer>small',
  'footer>h2','footer>p','footer>.row','footer>.brand','footer>.directory'
 ].join(','))].filter(el=>!admin&&!el.closest('#content')&&!el.closest('.steps>div > *'))
 let frame
@@ -279,7 +279,7 @@ function position(el){
 function paintScroll(){
  frame=0
  const height=innerHeight
- const edge=Math.min(150,height*.185)
+ const edge=Math.min(70,height*.09)
  const end=document.documentElement.scrollHeight-height
  const positions=revealItems.map(el=>position(el)-scrollY)
  revealItems.forEach((el,i)=>{
@@ -305,7 +305,7 @@ function configureMotion(){
  root.classList.toggle('motion-on',scrollMotion())
  revealItems.forEach(el=>{
  el.classList.toggle('rise',scrollMotion())
- el.style.setProperty('--stagger',(180+(innerWidth>=700&&el.matches('article,.steps>div,aside a')?[...el.parentElement.children].indexOf(el)%3*50:0))+'ms')
+ el.style.setProperty('--stagger',(40+(innerWidth>=700&&el.matches('article,.steps>div,aside a')?[...el.parentElement.children].indexOf(el)%3*50:0))+'ms')
  })
  if(scrollMotion())paintScroll()
 }
