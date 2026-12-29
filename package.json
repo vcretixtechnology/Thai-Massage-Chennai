@@ -1,0 +1,22 @@
+{
+  "name": "thai-massage-centre",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "build": "node pages.cjs && vite build site",
+    "dev": "vite site",
+    "preview": "vite preview site"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource-variable/cormorant-garamond": "^6.0.1",
+    "@fontsource-variable/jost": "^6.0.0",
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@fontsource-variable/playfair-display": "^6.0.1",
+    "@supabase/supabase-js": "2.121.0",
+    "vite": "^8.4.6"
+  }
+}
