@@ -53,7 +53,7 @@ const url=(page,s)=>'./'+page+'.html?service='+encodeURIComponent(s.id)
 
 if($('#phone'))$('#phone').innerHTML=contact()
 if($('#direct'))$('#direct').innerHTML=contact()
-if(cards)cards.innerHTML=(document.body.classList.contains("index")?db.services.slice(0,3):db.services).map((s,i)=>`<article><a class="art" href="${url('treatment',s)}"><img alt="" src="${esc(photo(s))}"><h3>${esc(s.title)}</h3></a><div><p>${esc(s.description)}</p></div><div class="split">${money(s)}<a class="more" href="${url('treatment',s)}">Details ↗</a></div></article>`).join('')
+if(cards)cards.innerHTML=(document.body.classList.contains("index")?db.services.slice(0,3):db.services).map((s,i)=>`<article><a class="art" href="${url('treatment',s)}"><img alt="" src="${esc(photo(s))}"><h3>${esc(s.title)}</h3></a><div><p>${esc(s.description)}</p></div><div class="split"><span class="amount"><strong>₹${Number(s.price).toLocaleString('en-IN')}</strong> ${esc(s.minutes)} min</span><a class="more" href="${url('treatment',s)}">Details ↗</a></div></article>`).join('')
 const notes={
  'thai-massage':['Medium','Assisted stretching','Wear loose clothing. Your therapist will guide you through stretches on a mat or table without oil.'],
  'deep-tissue-massage':['Firm','Focused muscle work','Point out areas of tension before the session. Ask your therapist to adjust the pressure as you go.'],
