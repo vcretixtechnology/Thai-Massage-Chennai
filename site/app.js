@@ -240,7 +240,7 @@ function booking(i){
  r.service=s.title+' · '+money(s)
  const button=f.querySelector('button.pill')
  button.disabled=true
- const {error}=await supabase.from('bookings').insert({...r,preference:'No preference'})
+ const {error}=await supabase.from('bookings').insert(r)
  if(error){
  button.disabled=false
  $('#warning').textContent=error.message.includes('duplicate_booking')?'We already have your request for this date and time.':error.message.includes('too_many_requests')?'Too many requests right now. Please call or email us instead.':'Your request could not be sent. Please try again, or contact us directly.'

@@ -22,16 +22,15 @@ create table public.bookings (
   area text not null check (char_length(area) between 1 and 80),
   service text not null check (char_length(service) between 1 and 120),
   date date not null,
-  time text not null check (time ~ '^[0-2][0-9]:[0-5][0-9]$'),
-  preference text not null check (preference in ('No preference','Male','Female')),
+  time text not null check (time ~ '^(09|1[0-9]):(00|15|30|45)$'),
   status text not null default 'Pending' check (status in ('Pending','Confirmed','Completed','Cancelled'))
 );
 alter table public.bookings enable row level security;
 revoke all on public.bookings from anon, authenticated;
-grant insert (customer, mobile, area, service, date, time, preference) on public.bookings to anon, authenticated;
+grant insert (customer, mobile, area, service, date, time) on public.bookings to anon, authenticated;
 grant select, delete on public.bookings to authenticated;
 grant update (status) on public.bookings to authenticated;
-create policy "anyone can request" on public.bookings for insert to anon, authenticated with check (status = 'Pending' and date >= current_date - 1);
+create policy "anyone can request" on public.bookings for insert to anon, authenticated with check (status = 'Pending' and date + time::time > timezone('Asia/Kolkata', now()));
 create policy "owner read" on public.bookings for select to authenticated using (exists (select 1 from public.owners where user_id = (select auth.uid())));
 create policy "owner update" on public.bookings for update to authenticated using (exists (select 1 from public.owners where user_id = (select auth.uid()))) with check (exists (select 1 from public.owners where user_id = (select auth.uid())));
 create policy "owner delete" on public.bookings for delete to authenticated using (exists (select 1 from public.owners where user_id = (select auth.uid())));
@@ -55,3 +54,5 @@ end $$;
 revoke all on function private.limit_bookings() from public, anon, authenticated;
 create trigger limit_bookings before insert on public.bookings for each row execute function private.limit_bookings();
 create index bookings_created_at_idx on public.bookings (created_at);
+
+insert into public.site_content(key,value) values ('contact','{"phone":"7200968648","email":"dineshprabu1010@gmail.com"}');
