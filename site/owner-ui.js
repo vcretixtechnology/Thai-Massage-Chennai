@@ -74,7 +74,7 @@ function manage(){
  <div class="filters"><label>${glyph('search')}<input type="search" id="lookup" placeholder="Search name, phone or treatment" aria-label="Search requests" value="${esc(search)}"></label>
  <select id="status-filter" aria-label="Filter status"><option value="">All statuses</option>${statuses.map(s=>`<option ${filter===s?'selected':''}>${s}</option>`).join('')}</select>
  <input type="date" id="day-filter" aria-label="Filter visit date" value="${when}"></div>
- ${db.requests.map((r,i)=>`<div data-record="${i}"><div><strong>${esc(r.customer)}</strong><a href="tel:+91${esc(r.mobile)}">${esc(r.mobile)}</a>${esc(r.area)}</div><div><strong>${esc(r.service)}</strong>${esc(r.date)} · ${esc(r.time)} IST<br>Therapist · ${esc(r.preference)}</div>
+ ${db.requests.map((r,i)=>`<div data-record="${i}"><div><strong>${esc(r.customer)}</strong><a href="tel:+91${esc(r.mobile)}">${esc(r.mobile)}</a>${esc(r.area)}</div><div><strong>${esc(r.service)}</strong>${esc(r.date)} · ${esc(r.time)} IST${r.preference&&r.preference!=='No preference'?'<br>Therapist · '+esc(r.preference):''}</div>
  <div><select class="${r.status}" aria-label="Status for ${esc(r.customer)}" data-status="${i}">${statuses.map(v=>`<option ${v===r.status?'selected':''}>${v}</option>`).join('')}</select><button data-delete="${i}">Delete request</button></div></div>`).join('')}
  <div id="empty"><div>${glyph('bookings')}</div><h3>${db.requests.length?'No matching requests':'No requests yet'}</h3><p>${db.requests.length?'Try another date, status or search term.':'Booking requests from the website will appear here.'}</p>${db.requests.length?'':'<a href="./booking.html">Open booking form ↗</a>'}</div></div>
  <p class="fine">Updating a status does not notify the customer.</p></div>

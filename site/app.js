@@ -4,7 +4,7 @@ import {siWhatsapp} from 'simple-icons'
 const $=s=>document.querySelector(s)
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 const db={
- phone:'7200968648',email:'FURYLIFESTYLE13@GMAIL.COM',requests:[],
+ phone:'7200968648',email:'dineshprabu1010@gmail.com',requests:[],
  services:[
  ['Thai Massage',60,800,'thai','Rhythmic pressure and gentle assisted stretches ease stiffness. Wear loose, comfortable clothing for this oil-free session.'],
  ['Deep Tissue Massage',60,800,'foot','Slow, firm strokes target deeper muscle layers, focusing on knots and tension in your back, neck and shoulders.'],
@@ -29,7 +29,7 @@ db.milestones=[
 try{
  const {data}=await supabase.from('site_content').select('key,value').abortSignal(AbortSignal.timeout(4000))
  for(const row of data||[]){
- if(row.key==='contact')Object.assign(db,{phone:row.value.phone,email:row.value.email})
+ if(row.key==='contact')Object.assign(db,{phone:row.value.phone,email:row.value.email?.trim().toLowerCase()==="furylifestyle13@gmail.com"?db.email:row.value.email||db.email})
  else db[row.key]=row.value
  }
 }catch{}
@@ -123,12 +123,10 @@ function field(label,name,value='',attrs='required'){
 function booking(i){
  $('#assistance').insertAdjacentHTML('beforeend',contact())
  const control=(name,label,html)=>`<div class="entry"><label for="visit-${name}">${label}</label>${html.replace(' FIELD',` name="${name}" id="visit-${name}" required aria-describedby="error-${name}"`)}<span class="error" id="error-${name}" aria-live="polite"></span></div>`
- const preferences=['No preference','Male','Female']
  $('#content').innerHTML=`<form novalidate>
  <fieldset><legend><b>01</b> Your session</legend>
  <div class="fields">
  ${control('service','Treatment',`<select FIELD><option value="">Choose a treatment</option>${db.services.map((s,j)=>`<option value="${j}" ${j===i?'selected':''}>${esc(s.title)}</option>`).join('')}</select>`)}
- ${control('preference','Therapist',`<select FIELD>${preferences.map(t=>`<option>${t}</option>`).join('')}</select>`)}
  ${dateMarkup}
  ${control('time','Start time (IST)','<select FIELD></select>')}
  </div></fieldset>
@@ -174,8 +172,7 @@ function booking(i){
  switch(el.name){
  case 'service':if(!service())return 'Choose a treatment.'
  break
- case 'preference':if(!preferences.includes(value))return 'Choose a preference or select No preference.'
- break
+
  case 'date':
  if(!value||!/^[0-9]{4}-/.test(value))return 'Choose a preferred date from the nearby days or calendar.'
  if(value<ist().slice(0,10))return 'Choose today or a later date in Chennai.'
@@ -243,13 +240,13 @@ function booking(i){
  r.service=s.title+' · '+money(s)
  const button=f.querySelector('button.pill')
  button.disabled=true
- const {error}=await supabase.from('bookings').insert(r)
+ const {error}=await supabase.from('bookings').insert({...r,preference:'No preference'})
  if(error){
  button.disabled=false
  $('#warning').textContent=error.message.includes('duplicate_booking')?'We already have your request for this date and time.':error.message.includes('too_many_requests')?'Too many requests right now. Please call or email us instead.':'Your request could not be sent. Please try again, or contact us directly.'
  return
  }
- const msg=`Please confirm my home visit for ${r.service} on ${r.date} at ${r.time} IST in ${r.area}, Chennai. Therapist: ${r.preference}. ${r.customer}, ${r.mobile}`
+ const msg=`Please confirm my home visit for ${r.service} on ${r.date} at ${r.time} IST in ${r.area}, Chennai. ${r.customer}, ${r.mobile}`
  $('#content').innerHTML=`<small>Request sent</small><h2 tabindex="-1">Request received</h2><p>${esc(msg)}</p><p>Your appointment is unconfirmed until we contact you. You can also email or call us.</p><a class="pill" href="mailto:${esc(db.email)}?subject=Home%20visit%20request&body=${encodeURIComponent(msg)}">Email us <i>↗</i></a> <a class="pill" href="${esc(whatsapp(msg))}" target="_blank" rel="noopener">WhatsApp us <i>↗</i></a><p>${contact(msg)}</p>`
  $("#content h2").focus()
  }

@@ -500,3 +500,5 @@ body.index .whatsapp{bottom:118px}
 .amount{font-size:15px;font-weight:600;color:#44584e}.amount strong{font:700 23px/1.2 Jost,sans-serif;color:#12382e;margin-right:8px}
 .selection #rate{font-size:18px;font-weight:700}
 @media(max-width:700px){.price{padding:8px 14px}.price span{font-size:14px}}
+
+.booking .entry:has(#visit-service){grid-column:1/-1}
