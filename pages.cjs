@@ -1,4 +1,8 @@
 const fs=require('node:fs')
+const seo=require('./seo.cjs')
+fs.mkdirSync('site/public',{recursive:true})
+fs.writeFileSync('site/public/sitemap.xml',seo.sitemap)
+fs.writeFileSync('site/public/robots.txt',seo.robots)
 const template=fs.readFileSync('layout.html','utf8').replaceAll('#home','/').replaceAll('#services','/treatments.html').replaceAll('#about','/about.html').replaceAll('#how','/visit.html').replaceAll('#contact','/contact.html').replaceAll(/<button class="pill" data-book>(.*?)<\/button>/g,'<a class="pill" href="/booking.html">$1</a>').replace('>Services<','>Treatments<').replace('Explore services　↓','Explore treatments　↗')
 const part=(a,b)=>template.slice(template.indexOf(a),template.indexOf(b,template.indexOf(a)))
 const nav=part('<nav>','</nav>')+'</nav>'
@@ -32,6 +36,6 @@ const pages={
 pages.admin='<section id="admin"></section>'
 for(const [name,body] of Object.entries(pages)){
  const home=name==='index'
- const title=home?'At-home massage':name==='visit'?'How it works':name[0].toUpperCase()+name.slice(1)
- fs.writeFileSync('site/'+name+'.html',relative(part('<!doctype','<body>').replace(/<title>.*?<\/title>/,'<title>'+title+' | Thai Massage Chennai</title>')+`<body class="${name}">${home?splash:""}<main>${home||name==='admin'?'':'<div class="mast">'+nav+'</div>'}${body}${name==='admin'?'':foot}</main><script type="module" src="./app.js"></script></body></html>`))
+
+ fs.writeFileSync('site/'+name+'.html',relative(part('<!doctype','<body>').replace(/<title>.*?<\/title>/,seo.head(name))+`<body class="${name}">${home?splash:""}<main>${home||name==='admin'?'':'<div class="mast">'+nav+'</div>'}${body}${name==='admin'?'':foot}</main><script type="module" src="./app.js"></script></body></html>`))
 }

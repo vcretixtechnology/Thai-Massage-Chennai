@@ -63,9 +63,23 @@ const notes={
 }
 if($('#detail')){
  const s=selected
+ if(!s)$('meta[name="robots"]').content='noindex,follow'
  if(!s)$('#detail').innerHTML='<h1>Treatment unavailable</h1><a href="./treatments.html">See all treatments →</a>'
  else{
  document.title=s.title+' | Thai Massage Chennai'
+ const canonical=document.createElement('link')
+ canonical.rel='canonical'
+ canonical.href='https://thaimassagechennai.in/treatment?service='+encodeURIComponent(s.id)
+ const ogURL=document.createElement('meta')
+ ogURL.setAttribute('property','og:url')
+ ogURL.content=canonical.href
+ document.head.append(canonical,ogURL)
+ $('meta[property="og:title"]').content=document.title
+ if(s.description) {
+   $('meta[name="description"]').content=s.description
+   $('meta[property="og:description"]').content=s.description
+ }
+ if(!s.upload)$('meta[property="og:image"]').content=new URL(photo(s),canonical.href).href
  const [pressure,style,tip]=notes[s.id]||['To preference','Home visit','Discuss your preferences when confirming your time.']
  $('#detail').innerHTML=`<a class="more" href="./treatments.html">← All treatments</a><div class="duo"><img src="${esc(photo(s))}" alt=""><div><small>Home visit · Chennai</small><h1>${esc(s.title)}</h1><div class="price"><strong>₹${Number(s.price).toLocaleString('en-IN')}</strong><span>per session · ${esc(s.minutes)} minutes</span></div><p>${esc(s.description)}</p><dl><dt>Pressure</dt><dd>${pressure}</dd><dt>Technique</dt><dd>${style}</dd></dl><p>${tip}</p><a class="pill" href="${url('booking',s)}">Book this treatment <i>↗</i></a></div></div>`
  }
@@ -256,8 +270,9 @@ if(admin){
  import('./owner-ui.js').then(({mount})=>mount({admin,db,save,photo,library,esc,money,field,$})).catch(()=>{admin.textContent='Please reload to sign in again.'})
 }
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
-const page=location.pathname.replace(/treatment\.html$/,'treatments.html')
-const current=[...document.querySelectorAll('#links a')].find(a=>a.pathname===page)
+const cleanPath=p=>p.replace(/\.html$/,'').replace(/\/index$/,'/')
+const page=cleanPath(location.pathname).replace(/\/treatment$/,'/treatments')
+const current=[...document.querySelectorAll('#links a')].find(a=>cleanPath(a.pathname)===page)
 if(current)current.setAttribute('aria-current','page')
 const root=document.documentElement
 const scrollMotion=()=>!motion.matches||params.get('motion')==='preview'
