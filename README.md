@@ -1,6 +1,6 @@
 # Thai Massage Chennai
 
-Static website (GitHub Pages) with a Supabase backend.
+Static website (Cloudflare Workers Static Assets) with a Supabase backend.
 
 ## Develop and build
     npm install
@@ -8,7 +8,9 @@ Static website (GitHub Pages) with a Supabase backend.
     npm run build     # output in site/dist
 
 ## Publish
-Publish the contents of `site/dist` to the `gh-pages` branch.
+Cloudflare builds the production site from `main` with `npm run build` and publishes only `site/dist` using `npx wrangler deploy`. The primary URL is https://thaimassagechennai.in/.
+
+Edit the shared HTML in `layout.html`, page content in `pages.cjs` and metadata in `seo.cjs`. Run `node pages.cjs` to regenerate the HTML, sitemap and robots.txt before committing. The owner area and empty treatment route are excluded from the sitemap.
 
 ## Set the owner password (client, once)
 1. Supabase dashboard, project "Thai Massage Chennai": Authentication > Users > Add user > Create new user.
